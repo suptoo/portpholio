@@ -17,12 +17,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "validate": "npx --yes html-validate@10 index.html 404.html",
-    "check": "npm run format:check && npm run validate",
-    "build": "esbuild src/hero3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=assets/hero3d.js"
+    "check": "npm run format:check && npm run validate"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "prettier": "^3.8.0",
-    "three": "^0.187.0"
+    "prettier": "^3.8.0"
   }
 }

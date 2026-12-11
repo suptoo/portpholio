@@ -1,6 +1,6 @@
 /**
  * Umor Faruk Supto — portfolio interactions.
- * Yarn theme, mobile nav, active link, knit-in reveal, counters, 3D tilt, headline flip, scroll stitches, lazy 3D yarn ball, contact form.
+ * Yarn theme, mobile nav, active link, knit-in reveal, counters, 3D tilt, headline flip, scroll stitches, contact form.
  * No dependencies.
  */
 (function () {
@@ -18,6 +18,12 @@
   var yarnInputs = document.querySelectorAll('input[name="yarn"]');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
 
+  var ORDER = ["y0", "y1", "y2", "y3"];
+  var titleEl = document.getElementById("hero-title");
+  var autoBtn = document.getElementById("yarnAuto");
+  var autoOn = false;
+  var autoTimer = 0;
+
   function applyYarn(value, save) {
     if (!THEME_COLOURS[value]) return;
     doc.setAttribute("data-yarn", value);
@@ -34,12 +40,52 @@
     }
   }
 
+  /* Colour changes re-spin the headline letters in 3D */
+  function wave() {
+    if (reduceMotion || !titleEl) return;
+    titleEl.classList.remove("is-wave");
+    void titleEl.offsetWidth;
+    titleEl.classList.add("is-wave");
+  }
+
+  function nextYarn() {
+    var i = ORDER.indexOf(doc.getAttribute("data-yarn"));
+    applyYarn(ORDER[(i + 1) % ORDER.length], false);
+    wave();
+  }
+
+  function setAuto(on) {
+    autoOn = on && !reduceMotion;
+    clearInterval(autoTimer);
+    if (autoOn)
+      autoTimer = setInterval(function () {
+        if (!document.hidden) nextYarn();
+      }, 5200);
+    if (autoBtn) autoBtn.setAttribute("aria-pressed", autoOn ? "true" : "false");
+  }
+
+  var saved = null;
+  try {
+    saved = localStorage.getItem("yarn");
+  } catch (e) {
+    saved = null;
+  }
   applyYarn(doc.getAttribute("data-yarn") || "y0", false);
   yarnInputs.forEach(function (input) {
     input.addEventListener("change", function () {
       applyYarn(input.value, true);
+      setAuto(false); /* choosing a colour yourself stops the cycling */
+      wave();
     });
   });
+  if (autoBtn) {
+    autoBtn.addEventListener("click", function () {
+      setAuto(!autoOn);
+      if (autoOn) nextYarn();
+    });
+  }
+  /* Cycle by default, unless the visitor has chosen a colour before or prefers reduced motion */
+  setAuto(!saved);
 
   /* Mobile navigation */
   var toggle = document.getElementById("navToggle");
@@ -207,34 +253,6 @@
         el.style.setProperty("--ry", "0deg");
       });
     });
-  }
-
-  /* 3D yarn ball (WebGL, lazy). Any failure just leaves it out. */
-  var yarnCanvas = document.getElementById("yarn3d");
-  if (yarnCanvas) {
-    var gl = null;
-    try {
-      var probe = document.createElement("canvas");
-      gl = probe.getContext("webgl2") || probe.getContext("webgl");
-    } catch (err) {
-      gl = null;
-    }
-    if (gl && "IntersectionObserver" in window && typeof Promise !== "undefined") {
-      var load = function () {
-        import("./assets/hero3d.js")
-          .then(function (mod) {
-            mod.initYarn(yarnCanvas, { reducedMotion: reduceMotion });
-            yarnCanvas.classList.add("is-live");
-          })
-          .catch(function () {
-            yarnCanvas.hidden = true;
-          });
-      };
-      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 });
-      else setTimeout(load, 200);
-    } else {
-      yarnCanvas.hidden = true;
-    }
   }
 
   /* Contact form (Formspree) */
