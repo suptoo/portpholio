@@ -1012,3 +1012,61 @@ a {
     animation: none;
   }
 }
+
+/* ---- ticker: a stitched ribbon of what I work with ---- */
+.ticker {
+  position: relative;
+  margin: 0 var(--gutter) clamp(28px, 4vw, 48px);
+  border-block: var(--edge) solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  overflow: hidden;
+  transform: rotate(-1deg);
+  box-shadow: 0 8px 0 var(--accent);
+}
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 34s linear infinite;
+}
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+.ticker__list {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ticker__list li {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.ticker__list li::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin: 0 28px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+@media print {
+  .ticker {
+    display: none;
+  }
+}

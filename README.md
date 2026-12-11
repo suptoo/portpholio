@@ -10,6 +10,7 @@ a wood-grain table, a stitched cloth, sewn patches for cards, pixel-font labels 
 - **Yarn themes** — four colourways (cream/navy, navy/cream, red/cream, green/cream), remembered between visits.
 - **Knit-in reveal** — sections appear row by row; disabled for `prefers-reduced-motion` and never hides content when JavaScript is off.
 - **Auto colour cycling** — the yarn colourway changes by itself every few seconds, cross-fading the whole page (registered CSS colours) while the headline letters spin in 3D. Picking a swatch stops it and is remembered; the **Auto** button resumes it. Off for `prefers-reduced-motion`.
+- **Ticker ribbon** — a slowly scrolling stitched strip of what I work with (pauses on hover, static for reduced motion).
 - **Motion layer** — letter-by-letter headline flip, 3D tilt on cards and portrait (fine pointers only), a stitched scroll-progress line and dividers that knit in horizontally.
 - **Accessible by default** — skip link, visible focus rings, keyboard-friendly mobile menu, labelled form with inline validation, semantic landmarks.
 - **Fast** — no framework; one small script, one stylesheet. The pixel font is embedded; Outfit loads from Google Fonts with `display=swap`.
