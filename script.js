@@ -1,6 +1,6 @@
 /**
  * Umor Faruk Supto — portfolio interactions.
- * Yarn theme, mobile nav, active link, knit-in reveal, counters, contact form.
+ * Yarn theme, mobile nav, active link, knit-in reveal, counters, 3D tilt, headline flip, scroll stitches, lazy 3D yarn ball, contact form.
  * No dependencies.
  */
 (function () {
@@ -110,6 +110,11 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
+          entry.target.addEventListener("animationend", function onEnd(e) {
+            if (e.target !== this) return;
+            this.classList.add("is-done");
+            this.removeEventListener("animationend", onEnd);
+          });
           entry.target.querySelectorAll("[data-count]").forEach(animateCount);
           revealObserver.unobserve(entry.target);
         });
@@ -124,6 +129,112 @@
     revealEls.forEach(function (el) {
       el.classList.add("is-in");
     });
+  }
+
+  /* Headline: split into letters that flip in (the h1 keeps one accessible label) */
+  var title = document.getElementById("hero-title");
+  if (title && !reduceMotion) {
+    var label = title.textContent.replace(/\s+/g, " ").trim();
+    title.setAttribute("aria-label", label);
+    var n = 0;
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            var word = document.createElement("span");
+            word.style.display = "inline-block";
+            word.setAttribute("aria-hidden", "true");
+            part.split("").forEach(function (letter) {
+              var ch = document.createElement("span");
+              ch.className = "ch";
+              ch.style.setProperty("--i", String(n++));
+              ch.textContent = letter;
+              word.appendChild(ch);
+            });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          child.setAttribute("aria-hidden", "true");
+          split(child);
+        }
+      });
+    })(title);
+  }
+
+  /* Scroll progress: a stitched line that sews itself along the header */
+  var progress = document.getElementById("progress");
+  if (progress && !reduceMotion) {
+    var ticking = false;
+    var setProgress = function () {
+      var max = doc.scrollHeight - window.innerHeight;
+      progress.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(setProgress);
+        }
+      },
+      { passive: true },
+    );
+    setProgress();
+  }
+
+  /* 3D tilt on cards and the portrait (fine pointers only) */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".card, .frame").forEach(function (el) {
+      var max = el.classList.contains("frame") ? 7 : 5;
+      el.classList.add("tilt");
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--ry", (x * max * 2).toFixed(2) + "deg");
+        el.style.setProperty("--rx", (-y * max * 2).toFixed(2) + "deg");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg");
+        el.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* 3D yarn ball (WebGL, lazy). Any failure just leaves it out. */
+  var yarnCanvas = document.getElementById("yarn3d");
+  if (yarnCanvas) {
+    var gl = null;
+    try {
+      var probe = document.createElement("canvas");
+      gl = probe.getContext("webgl2") || probe.getContext("webgl");
+    } catch (err) {
+      gl = null;
+    }
+    if (gl && "IntersectionObserver" in window && typeof Promise !== "undefined") {
+      var load = function () {
+        import("./assets/hero3d.js")
+          .then(function (mod) {
+            mod.initYarn(yarnCanvas, { reducedMotion: reduceMotion });
+            yarnCanvas.classList.add("is-live");
+          })
+          .catch(function () {
+            yarnCanvas.hidden = true;
+          });
+      };
+      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 });
+      else setTimeout(load, 200);
+    } else {
+      yarnCanvas.hidden = true;
+    }
   }
 
   /* Contact form (Formspree) */
