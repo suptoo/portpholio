@@ -1,0 +1,25 @@
+{
+  "name": "portpholio",
+  "version": "2.0.0",
+  "description": "Personal portfolio of Umor Faruk Supto — a static, dependency-free site styled as a knitted page.",
+  "private": true,
+  "license": "MIT",
+  "author": "Umor Faruk Supto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suptoo/portpholio.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "npx --yes serve@14 . -l 3000",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npx --yes html-validate@10 index.html 404.html",
+    "check": "npm run format:check && npm run validate"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.0"
+  }
+}

@@ -1,0 +1,1 @@
+{ "printWidth": 140, "singleQuote": false, "overrides": [{ "files": "styles.css", "options": { "printWidth": 400 } }] }
