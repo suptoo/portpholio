@@ -2,18 +2,14 @@
 
 Personal portfolio of [Umor Faruk Supto](https://github.com/suptoo): developer, builder and co-founder & CTO of Chakri.ai.
 
-A static, **zero-runtime-dependency** site (HTML, CSS and a little vanilla JS), designed as a _knitted page_:
-a wood-grain table, a stitched cloth, sewn patches for cards, pixel-font labels and a yarn-colour switcher that re-themes the whole page.
+A fast, static site: plain HTML and CSS, plus a small script for the contact form. No framework, no build step, no animations.
 
 ## Features
 
-- **Yarn themes** — four colourways (cream/navy, navy/cream, red/cream, green/cream), remembered between visits.
-- **Knit-in reveal** — sections appear row by row; disabled for `prefers-reduced-motion` and never hides content when JavaScript is off.
-- **Auto colour cycling** — the yarn colourway changes by itself every few seconds, cross-fading the whole page (registered CSS colours) while the headline letters spin in 3D. Picking a swatch stops it and is remembered; the **Auto** button resumes it. Off for `prefers-reduced-motion`.
-- **Ticker ribbon** — a slowly scrolling stitched strip of what I work with (pauses on hover, static for reduced motion).
-- **Motion layer** — letter-by-letter headline flip, 3D tilt on cards and portrait (fine pointers only), a stitched scroll-progress line and dividers that knit in horizontally.
-- **Accessible by default** — skip link, visible focus rings, keyboard-friendly mobile menu, labelled form with inline validation, semantic landmarks.
-- **Fast** — no framework; one small script, one stylesheet. The pixel font is embedded; Outfit loads from Google Fonts with `display=swap`.
+- **One fixed palette** taken from the portrait: night green, leaf green and lamp yellow.
+- **Responsive** from small phones to wide desktop screens.
+- **Self-hosted font** (Schibsted Grotesk), so nothing loads from a third party.
+- **Accessible**: skip link, visible focus rings, semantic landmarks, labelled form with inline validation. Everything is readable without JavaScript.
 - **SEO** — canonical URL, Open Graph / Twitter tags, JSON-LD `Person`, `robots.txt`, `sitemap.xml`, custom `404.html`.
 - **Contact form** — posts to [Formspree](https://formspree.io) with a honeypot field and friendly error handling.
 
@@ -21,10 +17,10 @@ a wood-grain table, a stitched cloth, sewn patches for cards, pixel-font labels 
 
 ```
 index.html        page content, metadata and structured data
-styles.css        design tokens (yarn colours), layout, components
-script.js         theme switcher + auto cycling, nav, reveal, counters, motion layer, contact form
-404.html          "dropped a stitch" error page
-assets/           knit + wood textures (SVG), favicon
+styles.css        design tokens, layout, components
+script.js         footer year and contact form
+404.html          error page
+assets/           font, knitted band and favicon (SVG)
 image.jpeg        portrait
 ```
 
@@ -43,8 +39,8 @@ You can also just open `index.html` in a browser.
 
 ## Customise
 
-- **Colours:** edit the `--bg`, `--ink`, `--accent` values under `:root[data-yarn="…"]` in `styles.css`.
-- **Content:** projects live in the `#work` section of `index.html`; numbers in the `.numbers` block.
+- **Colours:** edit the variables under `:root` in `styles.css`.
+- **Content:** projects live in the `#work` section of `index.html`. The download and install numbers there were last checked in December 2026.
 - **Contact form:** change the Formspree endpoint in the `<form action>` of `index.html`.
 - **Domain:** the canonical URL, Open Graph tags, `robots.txt` and `sitemap.xml` use `https://umorfaruksupto.dev/` — update them if you deploy elsewhere.
 
@@ -54,7 +50,7 @@ Any static host works (GitHub Pages, Vercel, Netlify, Cloudflare Pages). There i
 
 ## Credits
 
-Visual language inspired by the _Knitted Page_ artifact. Fonts: Outfit (SIL OFL) and Stitch Five.
+Font: Schibsted Grotesk (SIL OFL, licence in `assets/`). The knitted band is a nod to the _Knitted Page_ artifact.
 
 ## License
 

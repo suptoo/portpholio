@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-yarn="y0">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Umor Faruk Supto" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#2a1a12" />
+    <meta name="theme-color" content="#0f1f1a" />
     <link rel="canonical" href="https://umorfaruksupto.dev/" />
 
     <meta property="og:type" content="profile" />
@@ -71,368 +71,182 @@
       }
     </script>
 
-    <script>
-      /* Runs before first paint: restore the saved yarn colour and mark JS as available. */
-      (function () {
-        document.documentElement.classList.add("js");
-        try {
-          var y = localStorage.getItem("yarn");
-          if (/^y[0-3]$/.test(y)) document.documentElement.setAttribute("data-yarn", y);
-        } catch (e) {}
-      })();
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&amp;display=swap" />
+    <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
-    <a class="skip px" href="#main">Skip to content</a>
-
-    <div class="cloth">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <nav class="wrap nav" aria-label="Main">
+        <a class="nav__logo" href="#top">Umor Faruk Supto</a>
+        <ul class="nav__list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <h1 id="hero-title">Umor Faruk Supto</h1>
+          <p class="hero__role">Co-founder &amp; CTO of Chakri.ai, and a final-year CSE student at RUET.</p>
+          <p class="hero__lead">
+            I build developer tools, lead engineering teams and ship open-source software, from Bangla OCR libraries to VS Code extensions.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#work">See my work</a><a class="btn btn--quiet" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <img
+          class="hero__photo"
+          src="image.jpeg"
+          alt="Portrait of Umor Faruk Supto"
+          width="1200"
+          height="1600"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </section>
       <div class="band" aria-hidden="true"></div>
 
-      <header class="site-header" id="top">
-        <nav class="nav" aria-label="Main">
-          <a class="nav__logo px" href="#top">Umor Faruk Supto</a>
-
-          <button class="nav__toggle px" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-
-          <div class="nav__panel" id="navLinks">
-            <ul class="nav__list">
-              <li><a class="nav__link px" href="#work">Work</a></li>
-              <li><a class="nav__link px" href="#about">About</a></li>
-              <li><a class="nav__link px" href="#contact">Contact</a></li>
-            </ul>
-
-            <fieldset class="yarns" id="yarns">
-              <legend class="visually-hidden">Yarn colour</legend>
-              <label
-                ><input type="radio" name="yarn" value="y0" aria-label="Cream and navy" checked /><span
-                  style="--c: #efe4cc; --d: #1f3157"
-                ></span
-              ></label>
-              <label
-                ><input type="radio" name="yarn" value="y1" aria-label="Navy and cream" /><span style="--c: #1f3157; --d: #f1e7d0"></span
-              ></label>
-              <label
-                ><input type="radio" name="yarn" value="y2" aria-label="Red and cream" /><span style="--c: #b93a2a; --d: #f4ead6"></span
-              ></label>
-              <label
-                ><input type="radio" name="yarn" value="y3" aria-label="Green and cream" /><span style="--c: #2c5a47; --d: #f1e7d0"></span
-              ></label>
-            </fieldset>
-
-            <button class="yarn-auto px" id="yarnAuto" type="button" aria-pressed="true" title="Cycle the yarn colours automatically">
-              Auto
-            </button>
-          </div>
-        </nav>
-        <div class="progress" id="progress" aria-hidden="true"></div>
-      </header>
-
-      <main id="main">
-        <!-- Hero -->
-        <section class="hero" aria-labelledby="hero-title">
-          <svg class="thread" viewBox="0 0 120 440" aria-hidden="true" focusable="false">
-            <path d="M104 0C104 96 20 120 58 216S112 340 48 432" />
-          </svg>
-
-          <div class="hero__copy">
-            <p class="eyebrow px">Hello, I’m</p>
-            <h1 class="hero__title" id="hero-title">Umor Faruk <span>Supto</span></h1>
-            <p class="hero__roles px">Open source <i aria-hidden="true"></i> AI &amp; ML <i aria-hidden="true"></i> Builder</p>
-            <p class="hero__lead">
-              I build developer tools, lead engineering teams and ship open-source software that people really use — from Bangla OCR
-              libraries to VS Code extensions.
+      <section class="section wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <div class="products">
+          <article class="product product--lead">
+            <h3><a href="https://chakri.ai" target="_blank" rel="noopener noreferrer">Chakri.ai</a></h3>
+            <p class="product__role">Co-founder &amp; CTO</p>
+            <p>
+              An AI-powered recruitment platform. I co-founded it and lead the engineering: architecture, product and the team that ships
+              it.
             </p>
-            <div class="hero__actions">
-              <a class="btn btn--solid px" href="#work">See the work</a>
-              <a class="btn px" href="#contact">Say hello</a>
+            <a class="link" href="https://chakri.ai" target="_blank" rel="noopener noreferrer">Visit chakri.ai</a>
+          </article>
+          <article class="product">
+            <h3><a href="https://monojog.app" target="_blank" rel="noopener noreferrer">Monojog.app</a></h3>
+            <p class="product__role">Product, design and engineering</p>
+            <p>A focus and concentration app that helps you enter deep work.</p>
+            <a class="link" href="https://monojog.app" target="_blank" rel="noopener noreferrer">Visit monojog.app</a>
+          </article>
+        </div>
+        <h3 class="sub">Open source</h3>
+        <ul class="libs">
+          <li class="lib">
+            <div class="lib__main">
+              <h4><a href="https://pypi.org/project/bangla-ocr/" target="_blank" rel="noopener noreferrer">bangla-ocr</a></h4>
+              <p>Extract text from Bengali documents and images through a clean Python API.</p>
+              <code>pip install bangla-ocr</code>
             </div>
-          </div>
-
-          <figure class="hero__photo">
-            <div class="frame">
-              <img src="image.jpeg" alt="Portrait of Umor Faruk Supto" width="600" height="800" fetchpriority="high" decoding="async" />
+            <div class="lib__side">
+              <p class="lib__stat"><strong>500+</strong> downloads in 6 months</p>
+              <a class="link" href="https://pypi.org/project/bangla-ocr/" target="_blank" rel="noopener noreferrer">View on PyPI</a>
             </div>
-            <figcaption class="tag px">RUET CSE · Final year</figcaption>
-          </figure>
-        </section>
-
-        <!-- Ticker -->
-        <section class="ticker" aria-label="What I work with">
-          <div class="ticker__track" aria-hidden="true">
-            <ul class="ticker__list px">
-              <li>Open source</li>
-              <li>AI &amp; ML</li>
-              <li>Bangla OCR</li>
-              <li>VS Code extensions</li>
-              <li>Python</li>
-              <li>TypeScript</li>
-              <li>Chakri.ai</li>
-              <li>Product engineering</li>
-            </ul>
-            <ul class="ticker__list px">
-              <li>Open source</li>
-              <li>AI &amp; ML</li>
-              <li>Bangla OCR</li>
-              <li>VS Code extensions</li>
-              <li>Python</li>
-              <li>TypeScript</li>
-              <li>Chakri.ai</li>
-              <li>Product engineering</li>
-            </ul>
-          </div>
-          <p class="visually-hidden">
-            Open source, AI and ML, Bangla OCR, VS Code extensions, Python, TypeScript, Chakri.ai, product engineering.
-          </p>
-        </section>
-
-        <!-- Numbers -->
-        <section class="numbers" aria-label="Impact in numbers">
-          <dl class="numbers__grid">
-            <div class="reveal">
-              <dt class="px">PyPI downloads, 6 months</dt>
-              <dd><span data-count="500">500</span>+</dd>
-            </div>
-            <div class="reveal">
-              <dt class="px">Extension installs</dt>
-              <dd><span data-count="800">800</span>+</dd>
-            </div>
-            <div class="reveal">
-              <dt class="px">Products shipped</dt>
-              <dd><span data-count="4">4</span></dd>
-            </div>
-            <div class="reveal">
-              <dt class="px">Languages in coder-vai</dt>
-              <dd><span data-count="11">11</span>+</dd>
-            </div>
-          </dl>
-        </section>
-
-        <div class="band band--thin reveal reveal--x" aria-hidden="true"></div>
-
-        <!-- Work -->
-        <section class="section" id="work" aria-labelledby="work-title">
-          <header class="section__head reveal">
-            <p class="eyebrow px">Selected work</p>
-            <h2 class="section__title" id="work-title">Projects with real traction</h2>
-            <p class="section__desc">Products and open-source tools published to PyPI, the VS Code Marketplace and the web.</p>
-          </header>
-
-          <div class="cards">
-            <article class="card card--feature reveal">
-              <p class="card__meta px">Company · Co-founder &amp; CTO</p>
-              <h3 class="card__title"><a href="https://chakri.ai" target="_blank" rel="noopener noreferrer">Chakri.ai</a></h3>
-              <p class="card__desc">
-                An AI-powered recruitment platform. I co-founded it and lead the engineering — architecture, product and the team that ships
-                it.
-              </p>
-              <ul class="tags px">
-                <li>AI</li>
-                <li>Recruitment</li>
-                <li>Product</li>
-              </ul>
-              <a class="card__link px" href="https://chakri.ai" target="_blank" rel="noopener noreferrer">Visit chakri.ai ↗</a>
-            </article>
-
-            <article class="card reveal">
-              <p class="card__meta px">Web app</p>
-              <h3 class="card__title"><a href="https://monojog.app" target="_blank" rel="noopener noreferrer">Monojog.app</a></h3>
-              <p class="card__desc">
-                A focus and concentration app that helps you enter deep work. Built end to end — product, design and engineering.
-              </p>
-              <ul class="tags px">
-                <li>Product</li>
-                <li>Focus</li>
-                <li>Web</li>
-              </ul>
-              <a class="card__link px" href="https://monojog.app" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
-            </article>
-
-            <article class="card reveal">
-              <p class="card__meta px">Python library · PyPI</p>
-              <h3 class="card__title">
-                <a href="https://pypi.org/project/bangla-ocr/" target="_blank" rel="noopener noreferrer">bangla-ocr</a>
-              </h3>
-              <p class="card__desc">
-                Bangla optical character recognition — extract text from Bengali documents and images through a clean Python API.
-              </p>
-              <p class="card__metric"><strong>500+</strong> downloads · last 6 months</p>
-              <ul class="tags px">
-                <li>Python</li>
-                <li>OCR</li>
-                <li>Open source</li>
-              </ul>
-              <a class="card__link px" href="https://pypi.org/project/bangla-ocr/" target="_blank" rel="noopener noreferrer"
-                >View on PyPI ↗</a
-              >
-            </article>
-
-            <article class="card reveal">
-              <p class="card__meta px">VS Code extension</p>
-              <h3 class="card__title">
+          </li>
+          <li class="lib">
+            <div class="lib__main">
+              <h4>
                 <a
                   href="https://marketplace.visualstudio.com/items?itemName=umorfaruksupto.coder-vai"
                   target="_blank"
                   rel="noopener noreferrer"
                   >coder-vai</a
                 >
-              </h3>
-              <p class="card__desc">
-                Run code in 11+ programming languages directly inside VS Code and shorten the compile–run–debug loop.
-              </p>
-              <p class="card__metric"><strong>800+</strong> installs · <strong>11+</strong> languages</p>
-              <ul class="tags px">
-                <li>TypeScript</li>
-                <li>VS Code</li>
-                <li>Dev tools</li>
-              </ul>
+              </h4>
+              <p>Run Python, TypeScript, Rust, Go, Assembly and more without leaving VS Code. 11 languages in all.</p>
+              <code>code --install-extension umorfaruksupto.coder-vai</code>
+            </div>
+            <div class="lib__side">
+              <p class="lib__stat"><strong>800+</strong> installs</p>
               <a
-                class="card__link px"
+                class="link"
                 href="https://marketplace.visualstudio.com/items?itemName=umorfaruksupto.coder-vai"
                 target="_blank"
                 rel="noopener noreferrer"
-                >View on Marketplace ↗</a
+                >View on Marketplace</a
               >
-            </article>
+            </div>
+          </li>
+          <li class="lib">
+            <div class="lib__main">
+              <h4><a href="https://pypi.org/project/medunify/" target="_blank" rel="noopener noreferrer">medunify</a></h4>
+              <p>One developer-friendly API over pydicom, nibabel, SimpleITK and FHIR for medical workflows.</p>
+              <code>pip install medunify</code>
+            </div>
+            <div class="lib__side">
+              <p class="lib__stat"><strong>80+</strong> downloads in 6 months</p>
+              <a class="link" href="https://pypi.org/project/medunify/" target="_blank" rel="noopener noreferrer">View on PyPI</a>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-            <article class="card reveal">
-              <p class="card__meta px">Python library · PyPI</p>
-              <h3 class="card__title">
-                <a href="https://pypi.org/project/medunify/" target="_blank" rel="noopener noreferrer">medunify</a>
-              </h3>
-              <p class="card__desc">
-                A unified medical-workflow SDK that wraps pydicom, nibabel, SimpleITK and FHIR behind one developer-friendly API.
-              </p>
-              <p class="card__metric"><strong>80+</strong> downloads · <strong>MIT</strong> licence</p>
-              <ul class="tags px">
-                <li>Python</li>
-                <li>Healthcare</li>
-                <li>SDK</li>
-              </ul>
-              <a class="card__link px" href="https://pypi.org/project/medunify/" target="_blank" rel="noopener noreferrer"
-                >View on PyPI ↗</a
-              >
-            </article>
-          </div>
-        </section>
-
-        <div class="band band--thin reveal reveal--x" aria-hidden="true"></div>
-
-        <!-- About -->
-        <section class="section about" id="about" aria-labelledby="about-title">
-          <header class="section__head reveal">
-            <p class="eyebrow px">About</p>
-            <h2 class="section__title" id="about-title">Engineering with real-world impact</h2>
-          </header>
-
-          <div class="about__body reveal">
-            <p>
-              I’m <strong>Umor Faruk Supto</strong> (<span lang="bn">উমর ফারুক সুপ্তো</span>), a Computer Science &amp; Engineering student at
-              Rajshahi University of Engineering and Technology (RUET). I live in Rajshahi, Bangladesh, and build software with a global
-              open-source footprint.
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="section wrap about__grid">
+          <h2 id="about-title">About</h2>
+          <div class="about__body">
+            <p class="about__lead">
+              I’m a Computer Science &amp; Engineering student at Rajshahi University of Engineering and Technology, building software from
+              Rajshahi, Bangladesh.
             </p>
             <p>
-              I work across product engineering, developer experience and open source. I care about API design, documentation quality and
-              shipping software people can rely on — and about how thoughtful engineering makes complex workflows feel effortless.
+              I work across product engineering, developer experience and open source. I care about API design, good documentation and
+              shipping software people can rely on.
             </p>
-            <ul class="chips px">
-              <li>Python</li>
-              <li>TypeScript</li>
-              <li>VS Code extensions</li>
-              <li>OCR &amp; vision</li>
-              <li>Open source</li>
-              <li>Product engineering</li>
-            </ul>
+            <dl class="facts">
+              <div>
+                <dt>Name in Bangla</dt>
+                <dd lang="bn">উমর ফারুক সুপ্তো</dd>
+              </div>
+              <div>
+                <dt>Works with</dt>
+                <dd>Python, TypeScript, OCR and vision, VS Code extensions</dd>
+              </div>
+              <div>
+                <dt>Open to</dt>
+                <dd>Collaborations and internships</dd>
+              </div>
+            </dl>
           </div>
+        </div>
+      </section>
 
-          <dl class="facts reveal">
-            <div>
-              <dt class="px">Based in</dt>
-              <dd>Rajshahi, Bangladesh</dd>
-            </div>
-            <div>
-              <dt class="px">Studying</dt>
-              <dd>CSE at RUET, final year</dd>
-            </div>
-            <div>
-              <dt class="px">Now</dt>
-              <dd>Co-founder &amp; CTO, Chakri.ai</dd>
-            </div>
-            <div>
-              <dt class="px">Open to</dt>
-              <dd>Collaborations &amp; internships</dd>
-            </div>
-          </dl>
-        </section>
-
-        <div class="band band--thin reveal reveal--x" aria-hidden="true"></div>
-
-        <!-- Contact -->
-        <section class="section contact" id="contact" aria-labelledby="contact-title">
-          <div class="contact__intro reveal">
-            <p class="eyebrow px">Contact</p>
-            <h2 class="section__title" id="contact-title">Let’s build something together</h2>
-            <p class="section__desc">
-              Open to collaborations, internships and conversations about developer tools, open source and software engineering.
-            </p>
-            <ul class="links">
-              <li>
-                <a class="px" href="https://github.com/suptoo" target="_blank" rel="noopener noreferrer">GitHub <small>@suptoo</small></a>
-              </li>
-              <li>
-                <a class="px" href="https://www.linkedin.com/in/umorfaruksuptoo/" target="_blank" rel="noopener noreferrer"
-                  >LinkedIn <small>umorfaruksuptoo</small></a
-                >
-              </li>
-              <li>
-                <a class="px" href="https://www.kaggle.com/umorfaruksuptoo" target="_blank" rel="noopener noreferrer"
-                  >Kaggle <small>umorfaruksuptoo</small></a
-                >
-              </li>
-            </ul>
+      <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact__lead">Have a project, an internship or a question about one of my tools? Send me a message.</p>
+          <ul class="links">
+            <li><a href="https://github.com/suptoo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/umorfaruksuptoo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.kaggle.com/umorfaruksuptoo" target="_blank" rel="noopener noreferrer">Kaggle</a></li>
+          </ul>
+        </div>
+        <form class="form" id="contactForm" action="https://formspree.io/f/xjgdaagw" method="POST" novalidate>
+          <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New message from umorfaruksupto.dev" />
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
           </div>
-
-          <form class="form reveal" id="contactForm" action="https://formspree.io/f/xjgdaagw" method="POST" novalidate>
-            <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <input type="hidden" name="_subject" value="New message from umorfaruksupto.dev" />
-            <div class="field">
-              <label class="px" for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
-            </div>
-            <div class="field">
-              <label class="px" for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
-            </div>
-            <div class="field">
-              <label class="px" for="message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                minlength="10"
-                placeholder="Tell me about your project or opportunity…"
-              ></textarea>
-            </div>
-            <button class="btn btn--solid px" id="formSubmit" type="submit">Send message</button>
-            <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
-          </form>
-        </section>
-      </main>
-
-      <div class="band" aria-hidden="true"></div>
-
-      <footer class="footer">
-        <p>© <span id="year">2026</span> Umor Faruk Supto · Rajshahi, Bangladesh</p>
-        <a class="px" href="#top">Back to top ↑</a>
-      </footer>
-    </div>
-
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+          </div>
+          <button class="btn" id="formSubmit" type="submit">Send message</button>
+          <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer__row">
+        <p>© <span id="year">2026</span> Umor Faruk Supto</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
     <script src="script.js" defer></script>
   </body>
 </html>
